@@ -1,0 +1,13 @@
+flask>=2.0
+pytest>=7.0
+
+# Data & ML
+nba_api>=1.1.10
+requests>=2.28
+pandas>=2.0
+numpy>=1.25
+scikit-learn>=1.2
+statsmodels>=0.14
+matplotlib>=3.7
+seaborn>=0.12
+
