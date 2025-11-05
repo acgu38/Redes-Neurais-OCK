@@ -1,5 +1,7 @@
 # Redes Neurais OKC
 
+Este repositório contém um pipeline para coletar dados da NBA utilizando como base os dados do time Oklahoma City Thunder, preparar features e treinar modelos preditivos utilizando regressão linear e logística. Também inclui uma interface web para selecionar variáveis (X e Y), treinar o modelo e visualizar resultados.
+
 Como usar:
 
 - Construir imagem Docker:
@@ -48,4 +50,24 @@ Rodar regressão logística (exemplo: prever vitória/derrota — Y deve existir
 Notas importantes:
 - O coletor usa `nba_api` e aplica headers personalizados (User-Agent, Referer, Origin) de forma "best effort" para mimetizar um navegador.
 - Há um delay padrão entre chamadas para evitar rate-limiting (2s por chamada). Que pode ser ajustado com `--delay`.
+
+
+## Tutorial simples de como rodar com Docker
+
+1) Build e start com docker-compose:
+
+CMD
+```cmd
+docker compose up --build -d
+```
+
+2) Abra o frontend no seu navegador:
+
+http://localhost:5001/
+
+3) Como usar a interface web
+- A página lista as colunas numéricas disponíveis do arquivo processado mais recente em `data/processed`.
+- Selecione as variáveis independentes (X) (Ctrl/Cmd+click para múltiplas) e escolha Y.
+- Submeta o formulário. O servidor executará o treino e exibirá o resultado.
+
 
